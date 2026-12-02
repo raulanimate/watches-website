@@ -1,0 +1,291 @@
+[
+  {
+    "id": "watch-01",
+    "brand": "Grand Seiko",
+    "model": "",
+    "ref": "5641-7000",
+    "status": "available",
+    "img": [
+      "photos/grand-seiko-5641-7000.jpg",
+      "photos/grand-seiko-5641-7000-2.jpg",
+      "photos/grand-seiko-5641-7000-3.jpg",
+      "photos/grand-seiko-5641-7000-4.jpg",
+      "photos/grand-seiko-5641-7000-5.jpg",
+      "photos/grand-seiko-5641-7000-6.jpg",
+      "photos/grand-seiko-5641-7000-7.jpg",
+      "photos/grand-seiko-5641-7000-8.jpg",
+      "photos/grand-seiko-5641-7000-9.jpg"
+    ],
+    "video": "https://youtu.be/rYFQclzr1DQ?si=S0r9pAUmA17Dpaj7",
+    "ad": "https://www.chrono24.be/grandseiko/56gs-serviced--id49684793.htm",
+    "about": "One of my favorite watches. I love the aged dial and the very reliable caliber 5641. The watch had an issue which I managed to fix. The barrel arbor thread was gone, so I replaced it with another one from a donor movement. I wore it for a while and it runs really well.\n\nI like the simplicity of the dial, its symmetry not being affected by the date window. The hands are really slim, enhancing that simplicity together with the polished indices. Both are reflecting the light really nice. In contrast, the case has a brushed finishing, toning down the light reflection. Overall, a really nice and versatile watch.",
+    "specs": [
+      {
+        "title": "Movement",
+        "rows": [
+          {
+            "label": "Type",
+            "value": "Automatic"
+          },
+          {
+            "label": "Caliber",
+            "value": "5641"
+          },
+          {
+            "label": "Frequency",
+            "value": "28800 A/h"
+          },
+          {
+            "label": "Jewels",
+            "value": "25"
+          },
+          {
+            "label": "Year of production",
+            "value": "1970 (approximation)"
+          }
+        ]
+      },
+      {
+        "title": "Case",
+        "rows": [
+          {
+            "label": "Material",
+            "value": "Steel"
+          },
+          {
+            "label": "Diameter",
+            "value": "36 mm"
+          },
+          {
+            "label": "Dial",
+            "value": "Yellow (aged texture)"
+          }
+        ]
+      },
+      {
+        "title": "Bracelet",
+        "rows": [
+          {
+            "label": "Material",
+            "value": "Leather"
+          },
+          {
+            "label": "Color",
+            "value": "Bordeaux"
+          },
+          {
+            "label": "Length",
+            "value": "115 mm / 71 mm"
+          },
+          {
+            "label": "Lug width",
+            "value": "18 mm"
+          },
+          {
+            "label": "Buckle width",
+            "value": "16 mm"
+          }
+        ]
+      },
+      {
+        "title": "Complications",
+        "lines": [
+          "Seconds hack"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "watch-02",
+    "brand": "Seiko",
+    "model": "Presage",
+    "ref": "4R35-01T0",
+    "status": "unavailable",
+    "img": [
+      "photos/seiko-presage.jpg",
+      "photos/seiko-presage-2.jpg",
+      "photos/seiko-presage-3.jpg",
+      "photos/seiko-presage-4.jpg",
+      "photos/seiko-presage-5.jpg",
+      "photos/seiko-presage-6.jpg",
+      "photos/seiko-presage-7.jpg",
+      "photos/seiko-presage-8.jpg",
+      "photos/seiko-presage-9.jpg"
+    ],
+    "video": "https://youtu.be/kDHj3kqmuEY?si=haZ-KXr5WLQ3ajv6",
+    "ad": "",
+    "about": "This was, believe it or not, the newest watch in my collection! As most of my watches are from 60s or 70s, this 2017 Seiko Presage increased my collection average age considerably.\n\nI bought it from Japan, and it was in a poor condition. The crystal was scratched, the case back was stuck and it was not running well. However, the dial, which is the star of the show, was in perfect condition. I serviced it, polished the glass and now it works like new. I am really happy that I was able to bring this watch back to life, as it is, in my opinion, one of the nicest affordable new watches from these days.",
+    "specs": [
+      {
+        "title": "Movement",
+        "rows": [
+          {
+            "label": "Type",
+            "value": "Automatic"
+          },
+          {
+            "label": "Caliber",
+            "value": "4R35"
+          },
+          {
+            "label": "Frequency",
+            "value": "21600 A/h"
+          },
+          {
+            "label": "Jewels",
+            "value": "23"
+          },
+          {
+            "label": "Year of production",
+            "value": "2017 (approximation)"
+          }
+        ]
+      },
+      {
+        "title": "Case",
+        "rows": [
+          {
+            "label": "Material",
+            "value": "Steel"
+          },
+          {
+            "label": "Diameter",
+            "value": "40 mm"
+          },
+          {
+            "label": "Dial",
+            "value": "Blue with a pattern that reflects light so nicely"
+          }
+        ]
+      },
+      {
+        "title": "Bracelet",
+        "rows": [
+          {
+            "label": "Material",
+            "value": "Steel"
+          },
+          {
+            "label": "Color",
+            "value": "Steel"
+          }
+        ]
+      },
+      {
+        "title": "Complications",
+        "lines": [
+          "Seconds hack",
+          "Quick set date"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "watch-03",
+    "brand": "Seiko",
+    "model": "",
+    "ref": "5605-7030",
+    "status": "unavailable",
+    "img": [
+      "photos/seiko-5605-7030.jpg"
+    ],
+    "video": "https://youtu.be/F2LVsykpsus?si=mGpehFYVBHfurkEY",
+    "ad": ""
+  },
+  {
+    "id": "watch-04",
+    "brand": "Seiko",
+    "model": "",
+    "ref": "6139-6000",
+    "status": "unavailable",
+    "img": [
+      "photos/seiko-6139-6000.jpg"
+    ],
+    "video": "https://youtu.be/8bbLGFnUanU?si=9-w_RhN6-TsQR5aw",
+    "ad": ""
+  },
+  {
+    "id": "watch-05",
+    "brand": "King Seiko",
+    "model": "",
+    "ref": "4502-7001",
+    "status": "unavailable",
+    "img": [
+      "photos/king-seiko-4502-7001.jpg"
+    ],
+    "video": "https://youtu.be/CkNN9xkpTh4?si=3CUesUDV0T-RCWuP",
+    "ad": ""
+  },
+  {
+    "id": "watch-06",
+    "brand": "Seiko",
+    "model": "Lord Marvel",
+    "ref": "5740-8000",
+    "status": "unavailable",
+    "img": [
+      "photos/seiko-lord-marvel-5740-8000-a.jpg"
+    ],
+    "video": "https://youtu.be/IO7oyYZ92cU?si=asCm_N4ls4ez7PhP",
+    "ad": ""
+  },
+  {
+    "id": "watch-07",
+    "brand": "Omega",
+    "model": "Seamaster",
+    "ref": "166.0216",
+    "status": "unavailable",
+    "img": [
+      "photos/omega-seamaster-166-0216.jpg"
+    ],
+    "video": "https://youtu.be/2G6FMEpaJGk?si=0ykVi7IzyMggiz-Q",
+    "ad": ""
+  },
+  {
+    "id": "watch-08",
+    "brand": "King Seiko",
+    "model": "",
+    "ref": "4502-8010",
+    "status": "unavailable",
+    "img": [
+      "photos/king-seiko-4502-8010.jpg"
+    ],
+    "video": "https://youtu.be/PyYXSq_UqJU?si=tVQ23EGqoMqpbD9_",
+    "ad": ""
+  },
+  {
+    "id": "watch-09",
+    "brand": "Seiko",
+    "model": "Lord Marvel",
+    "ref": "5740-8000",
+    "status": "unavailable",
+    "img": [
+      "photos/seiko-lord-marvel-5740-8000-b.jpg"
+    ],
+    "video": "https://youtu.be/YqwqH7CrWm4?si=i71bdgJtHpH9aN39",
+    "ad": ""
+  },
+  {
+    "id": "watch-10",
+    "brand": "Grand Seiko",
+    "model": "",
+    "ref": "6145-8000",
+    "status": "unavailable",
+    "img": [
+      "photos/grand-seiko-6145-8000.jpg"
+    ],
+    "video": "https://youtu.be/r0ZY-MZ-exo?si=SylPpmviPuOOIvJc",
+    "ad": ""
+  },
+  {
+    "id": "watch-11",
+    "brand": "Grand Seiko",
+    "model": "",
+    "ref": "5722-9991",
+    "status": "unavailable",
+    "img": [
+      "photos/grand-seiko-5722-9991.jpg"
+    ],
+    "video": "https://youtu.be/5ZYr0XhowNU?si=NOgpyJp7NSMN0rYW",
+    "ad": ""
+  }
+]

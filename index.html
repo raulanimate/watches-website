@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAULanimate</title>
+<meta name="description" content="Hand-repaired watches, each with its stop-motion repair video.">
+<style>
+:root{--bg:#bec020;--tile:#0c0c0c;--text:#0a0a0a;--dim:#33340a;--line:rgba(0,0,0,.28);--cream:#f2f1e8;--light:#4a4b10}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px;border-radius:8px}
+.wrap{max-width:1184px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;font-size:14px}
+.brand{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:16px}
+.brand img{width:48px;height:48px;display:block}
+.brandtext{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.brandtext span{white-space:nowrap}
+#grid>.card{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+#grid>.card.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#grid>.card{transition:none;transform:none}}
+.btn,.pill{min-height:44px;display:inline-flex;align-items:center}
+.back:hover{text-decoration:underline}
+.filters{display:flex;justify-content:center;margin-bottom:32px}
+.seg{display:flex;gap:4px;padding:4px;background:#0a0a0a;border-radius:980px;font-size:14px;color:var(--cream)}
+.seg button{all:unset;cursor:pointer;min-height:44px;padding:0 20px;border-radius:980px;display:inline-flex;align-items:center}
+.seg button:focus-visible{outline:3px solid #000;outline-offset:3px}
+.seg button[aria-pressed=true]{background:var(--bg);color:#000;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 24px}
+.tile{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:var(--tile);border-radius:24px;overflow:hidden;transition:transform .2s}
+a.card:hover .tile{transform:scale(1.02)}
+.tile{position:relative}
+.tile.unavail::after{content:"";position:absolute;inset:0;transition:opacity .5s ease;background:linear-gradient(to top,rgba(255,255,255,.55),rgba(255,255,255,.3) 55%,rgba(255,255,255,.22));pointer-events:none}
+.tile.unavail img,.tile.unavail .face{filter:grayscale(.35);transition:filter .5s ease,opacity .2s}
+a.card:focus-visible .tile.unavail::after,.tile.unavail.rev::after{opacity:0}
+a.card:focus-visible .tile.unavail img,.tile.unavail.rev img,.tile.unavail.rev .face{filter:none}
+a.card:focus-visible .tile.unavail .badge,.tile.unavail.rev .badge{opacity:0}
+@media(hover:hover){
+a.card:hover .tile.unavail::after,.detail .tile.unavail:hover::after{opacity:0}
+a.card:hover .tile.unavail img,a.card:hover .tile.unavail .face,.detail .tile.unavail:hover img{filter:none}
+a.card:hover .tile.unavail .badge,.detail .tile.unavail:hover .badge{opacity:0}
+}
+.badge{position:absolute;z-index:1;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(10,10,10,.88);color:var(--cream);font-size:13px;font-weight:600;letter-spacing:.01em;padding:7px 14px;border-radius:980px;white-space:nowrap;pointer-events:none;transition:opacity .4s ease}
+.detail .badge{font-size:15px;bottom:20px;padding:9px 18px}
+.tile img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+.nxt{position:absolute;z-index:2;top:50%;right:12px;transform:translateY(-50%);width:46px;height:46px;padding:0;border:0;border-radius:50%;background:rgba(10,10,10,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .2s,background .2s,transform .15s}
+.nxt.prv{right:auto;left:12px}
+.nxt svg{width:22px;height:22px;pointer-events:none;fill:none;stroke:var(--cream);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tile:hover .nxt,.nxt:focus-visible{opacity:1}.nxt:hover{background:rgba(10,10,10,.9);transform:translateY(-50%) scale(1.1)}.nxt:active{transform:translateY(-50%) scale(.96)}
+.dots{display:none;position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);align-items:center;padding:2px 8px;border-radius:980px;background:rgba(10,10,10,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dot{position:relative;width:16px;height:22px;padding:0;border:0;background:none;cursor:pointer}
+.dot::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(242,241,232,.5);transition:background .2s,transform .2s}
+.dot.on::before{background:var(--cream);transform:scale(1.3)}
+@media(hover:none){.nxt{display:none}.detail .dots{display:flex}.detail .tile.hasdots .badge{bottom:46px}}
+.face{width:62%;aspect-ratio:1;border-radius:50%;border:7px solid #3a3a3a;background:var(--cream);position:relative}
+.face i{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;background:#0a0a0a;border-radius:2px;width:4px}
+.face i.s{width:1px}
+.face b{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#0a0a0a}
+.info{padding:10px 0 0 4px}
+.name{font-weight:700;letter-spacing:-.01em}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.titlerow h2{margin:8px 0 4px}
+.nameblock{display:flex;align-items:flex-start}
+.nameblock>div:first-child{min-width:0}
+.nameblock .name{line-height:19px}
+.nameblock .ref{line-height:17px}
+.adslot{flex:1 0 auto;display:flex;justify-content:flex-end;padding-right:10px}
+.adslot .adico{position:relative;display:block;width:29px;height:29px;margin:3px 0 0;border-radius:0;flex:none}
+.adslot .adico::before{content:"";position:absolute;inset:-9px}
+.adslot .adico svg{width:29px;height:29px}
+.ytico{position:relative;display:block;width:41.5px;height:29px;align-self:flex-start;margin:3px 0 0 auto;flex:none}
+.ytico::before{content:"";position:absolute;inset:-12px -4px}
+.ytico svg{width:100%;height:100%;fill:#000;display:block}
+.ytico:hover{opacity:.7}
+.adico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;flex:none}
+.adico:hover{background:rgba(0,0,0,.1)}
+.adico svg{width:34px;height:34px;fill:#000;display:block}
+.detail .icons{--h:40px;display:flex;align-items:center;gap:14px;flex:none;height:var(--h);margin-top:8px}
+.detail .icons .adico{width:auto;height:auto;border-radius:0;margin:0}
+.detail .icons .adico:hover{background:none;opacity:.7}
+.detail .icons .adico svg,.detail .icons .ytico svg{height:var(--h)}
+.detail .icons .adico svg{width:var(--h)}
+.detail .icons .ytico{width:auto;height:auto;margin:0;align-self:center}
+.detail .icons .ytico svg{width:calc(var(--h)*1.4286)}
+.bm{display:inline-block;width:0;height:0}
+.detail h2{margin:0 0 4px}
+.detail .icons .adico::before{inset:-8px}
+.detail .icons .ytico::before{inset:-8px -4px}
+.ref{font-size:14px;font-weight:500;color:var(--light);letter-spacing:.01em}
+.ref-big{font-size:clamp(18px,2.6vw,24px);margin:0 0 12px}
+.meta{font-size:14px;color:var(--dim);font-weight:500}
+.link{color:#000;font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.detail .tile{grid-area:tile}.dhead{grid-area:head}
+.dtext{grid-area:text;background:var(--cream);border-radius:32px;padding:clamp(24px,3vw,40px)}
+.dtext section+section{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+.dtext h3{margin:0 0 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.dtext p{margin:0 0 1em;font-size:17px;line-height:1.55;font-weight:500}.dtext p:last-child{margin-bottom:0}
+.dtext ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:16px;font-weight:500}
+.dtext dl{margin:0;padding:0;border:0;gap:10px 16px;grid-template-columns:minmax(120px,38%) 1fr;font-size:16px}
+.detail .tile{border-radius:32px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.detail .tile img{-webkit-user-drag:none;user-drag:none;will-change:transform}
+.tile .peek{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.back{font-size:14px;color:var(--dim);font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+h2{margin:8px 0 12px;font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.08}
+dl{display:grid;grid-template-columns:110px 1fr;gap:12px;margin:24px 0;padding:20px 0;border-block:1px solid var(--line);font-size:15px}
+dt{color:var(--dim)}dd{margin:0;font-weight:500}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:0 28px;min-height:48px;border-radius:980px;border:2px solid #0a0a0a;font-weight:600}
+.link2{display:block;margin-top:-6px}
+.btn.main{background:#0a0a0a;color:var(--bg)}
+footer{margin-top:56px;border-top:1px solid var(--line);font-size:13px;color:var(--dim);font-weight:500}
+footer .wrap{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding-block:24px}
+.empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:48px 0}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:28px 16px}.wrap{padding:0 20px}.name{font-size:14px}.adslot{padding-right:6px}.adslot .adico,.adslot .adico svg{width:20px;height:20px}.adslot .adico{margin-top:8px}.adslot .adico::before{inset:-6px}.ytico{width:28.6px;height:20px;margin-top:8px}.ytico::before{inset:-8px -2px}}
+@media(max-width:380px){.name{font-size:13px}.ref{font-size:13px}}
+
+/* hero: left-aligned title, larger live watch sitting close to "repairs," */
+h1{margin:0;font-size:clamp(42px,8.2vw,106px);font-weight:800;letter-spacing:-.04em;line-height:.98;text-align:left}
+h1 .l1{white-space:nowrap}
+.stop{white-space:nowrap}
+/* about me: full-width sheet (native popover) */
+#about{position:fixed;inset:0 0 auto 0;width:100%;max-width:none;margin:0;border:0;background:#0a0a0a;color:var(--cream);padding:96px max(24px,5vw) 40px;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),display .45s allow-discrete,overlay .45s allow-discrete}
+#about:not(:popover-open){opacity:0;transform:translateY(-24px)}
+@starting-style{#about:popover-open{opacity:0;transform:translateY(-24px)}}
+#about p{margin:0;max-width:34em;font-size:clamp(20px,2.6vw,32px);line-height:1.3;font-weight:600;letter-spacing:-.02em}
+#about p a{text-decoration:underline;text-underline-offset:4px}
+#about .x{margin-top:28px;min-height:44px;padding:0;background:none;border:0;color:var(--cream);opacity:.7;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+#about .x:hover{opacity:1}
+@media(prefers-reduced-motion:reduce){.stop span{opacity:1;animation:none}#about{transition:none}}
+
+/* header links */
+#about p a:hover{opacity:.7}
+.watch{flex:none;width:min(34vw,390px);height:auto}
+@media(max-width:360px){.brandtext{display:none}}
+
+/* header icons: equal spacing between About, YouTube, and Instagram across desktop and phone */
+.social{display:flex;align-items:center;gap:14px}
+.social a{position:relative;height:26px;display:inline-flex;align-items:center;justify-content:center}
+.social a::before{content:"";position:absolute;inset:-9px -6px}
+.social a:hover{opacity:.7}
+.social svg{width:26px;height:26px;fill:#000;display:block}
+.social a[aria-label="YouTube channel"] svg{width:37px;height:26px}
+.aboutbtn{position:relative;white-space:nowrap;box-sizing:border-box;height:26px;padding:0 11px;display:inline-flex;align-items:center;border-radius:6px;border:2px solid #0a0a0a;background:none;color:#0a0a0a;font:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer}
+.aboutbtn::before{content:"";position:absolute;inset:-9px 0}
+.aboutbtn:hover{background:rgba(0,0,0,.08)}
+@media(max-width:640px){.social{gap:10px}.aboutbtn{padding:0 9px;font-size:12px}}
+/* title letters are switched on by script, frame by frame */
+.stop span{opacity:0}
+.stop.done span{opacity:1!important}
+main{padding-bottom:64px}
+
+/* hero */
+.hero{position:relative;max-width:1184px;margin:0 auto;padding:56px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(max-width:640px){.hero{flex-direction:row;align-items:center;padding:32px 20px;gap:6px}h1{font-size:8.4vw}.watch{width:28vw}}
+
+/* watch page: the photo stays put, only the text scrolls */
+.detail{display:block;max-width:500px;margin:0 auto;padding:12px 0 64px}
+.dleft{display:contents}
+.dhead,.dtext{margin-top:20px}
+/* phone and tablet: photo pinned at the top, name, icons and text slide underneath it */
+.detail .tile{position:sticky;top:10px;z-index:3;aspect-ratio:auto;height:min(calc(100vw - 40px),44svh,500px);box-shadow:0 0 0 10px var(--bg)}
+/* computer: left column (photo + name + icons) is pinned, the text box on the right scrolls with the page */
+@media(min-width:901px){
+ .detail{display:grid;grid-template-columns:clamp(320px,calc(100svh - 200px),500px) minmax(0,1fr);grid-template-areas:"left text";gap:0 40px;max-width:none;margin:0;align-items:start}
+ .dleft{grid-area:left;display:grid;gap:20px;position:sticky;top:16px;align-self:start}
+ .dleft>.tile,.dleft>.dhead{grid-area:auto;margin:0}
+ .detail .tile{position:relative;top:auto;z-index:auto;aspect-ratio:1;height:auto;box-shadow:none}
+ .dtext{margin-top:0}
+}
+</style>
+<noscript><style>.stop span{opacity:1}</style></noscript>
+</head>
+<body>
+<header><div class="wrap"><a href="#" class="brand"><img src="logo.png" alt="RAUL animate logo"><span class="brandtext"><span>RAUL</span><span>animate</span></span></a><div class="social"><button type="button" class="aboutbtn" popovertarget="about">About</button><a href="https://www.youtube.com/@raulanimate" target="_blank" rel="noopener" aria-label="YouTube channel"><svg viewBox="0 3.6 24 16.8" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a><a href="https://www.instagram.com/raulanimate" target="_blank" rel="noopener" aria-label="Instagram page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a></div></div></header>
+
+<div id="about" popover><p>Hi, I’m Raul. I bring broken watches back to life and film every step in stop motion on <a href="https://www.youtube.com/@raulanimate" target="_blank" rel="noopener">YouTube</a>. The YouTube icon next to a watch opens its repair video, and the price tag opens its sales ad, if it has one. This is a log of my collection, not a shop. If you have any questions or simply want to chat about watches, feel free to write me on <a class="inl" href="https://www.instagram.com/raulanimate" target="_blank" rel="noopener">Instagram</a>. Cheers!</p><button type="button" class="x" popovertarget="about" popovertargetaction="hide">Close</button></div>
+
+<main>
+<section id="list">
+  <div class="hero"><h1 aria-label="Watch repairs, animated."><span class="l1">Watch repairs,</span><br><span class="stop" id="stop" aria-hidden="true"><span style="--i:0">a</span><span style="--i:1">n</span><span style="--i:2">i</span><span style="--i:3">m</span><span style="--i:4">a</span><span style="--i:5">t</span><span style="--i:6">e</span><span style="--i:7">d</span><span style="--i:8">.</span></span></h1><svg class="watch" id="watch" viewBox="-100 -100 200 200" role="img" aria-label="Watch showing the current time"></svg></div>
+  <div class="filters"><div class="seg" role="group" aria-label="Filter watches">
+    <button data-f="all" aria-pressed="true">All</button><button data-f="available" aria-pressed="false">Available</button><button data-f="unavailable" aria-pressed="false">Not available</button>
+  </div></div>
+  <div class="wrap"><div class="grid" id="grid"></div></div>
+</section>
+<section id="one" class="wrap" hidden></section>
+</main>
+
+
+<script>
+/* ===== THE WATCHES LIVE IN watches.json =====
+   Edit them with the admin page (Pages CMS) or directly in watches.json. Nothing in this file needs to change. */
+let WATCHES=[];
+const slug=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+function prepare(list){
+  const seen=new Set();
+  return list.map((r,n)=>{
+    const w={...r};
+    w.model=w.model||"";w.ref=w.ref||"";w.video=w.video||"";
+    let id=slug(w.id||[w.brand,w.model,w.ref].filter(Boolean).join(" "))||("watch-"+(n+1));
+    while(seen.has(id))id+="-"+(n+1);seen.add(id);w.id=id;
+    w.status=w.status==="available"?"available":"unavailable";
+    w.ad=w.status==="available"?(w.ad||""):"";   /* sold = no ad tag, automatically */
+    const im=(Array.isArray(w.img)?w.img:[w.img]).filter(Boolean);
+    w.img=im.length>1?im:(im[0]||"");
+    if(Array.isArray(w.specs)){
+      const s={};
+      w.specs.forEach(sec=>{if(!sec||!sec.title)return;
+        if(sec.rows&&sec.rows.length)s[sec.title]=Object.fromEntries(sec.rows.filter(r=>r&&r.label).map(r=>[r.label,r.value||""]));
+        else if(sec.lines&&sec.lines.length)s[sec.title]=sec.lines});
+      w.specs=Object.keys(s).length?s:undefined;
+    }else if(!w.specs)w.specs=undefined;
+    if(!w.about)w.about=undefined;
+    return w;
+  });
+}
+
+
+const nm=w=>[w.brand,w.model].filter(Boolean).join(" "),full=w=>nm(w)+(w.ref?" "+w.ref:"");
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let filter="all";
+const imgs=w=>[].concat(w.img||[]).filter(Boolean),cur={};
+function art(w,i){
+  const L=imgs(w);
+  if(L.length)return `<img src="${esc(L[cur[w.id]||0])}" alt="${esc(full(w))}" loading="lazy" onerror="this.outerHTML=face(${i})">`;
+  return face(i);
+}
+function face(i){
+  const w=WATCHES[i];
+  const h=(i*47+20)%360,m=(i*83+200)%360,s=(i*131+60)%360;
+  return `<div class="face" role="img" aria-label="${esc(full(w))}"><i style="height:30%;transform:translateX(-50%) rotate(${h}deg)"></i><i style="height:40%;transform:translateX(-50%) rotate(${m}deg)"></i><i class="s" style="height:44%;transform:translateX(-50%) rotate(${s}deg)"></i><b></b></div>`;
+}
+const adIcon=(w,slot)=>w.ad?`${slot?'<span class="adslot">':""}<a class="adico" href="${esc(w.ad)}" target="_blank" rel="noopener" aria-label="See the sales ad for ${esc(full(w))}" title="See the sales ad"><svg viewBox="2 2 20 20" aria-hidden="true"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/><text x="11.8" y="11.8" transform="rotate(45 11.8 11.8)" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,Helvetica,Arial,sans-serif" font-weight="700" font-size="${slot?5.4:3.6}" fill="#bec020" style="fill:var(--bg)">${slot?"buy":"buy me"}</text></svg></a>${slot?"</span>":""}`:"";
+const info=w=>{
+  if(!w.specs&&!w.about)return"";
+  const about=w.about?`<section><h3>About the watch</h3>${String(w.about).split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join("")}</section>`:"";
+  const sec=Object.entries(w.specs||{}).map(([t,r])=>`<section><h3>${esc(t)}</h3>${Array.isArray(r)?`<ul>${r.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<dl>${Object.entries(r).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`}</section>`).join("");
+  return `<div class="dtext">${about}${sec}</div>`;
+};
+const NXT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',PRV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const tile=(w,i,nav)=>`<div class="tile${w.status==="unavailable"?" unavail":""}${nav&&imgs(w).length>1?" hasdots":""}">${art(w,i)}${nav&&imgs(w).length>1?`<button type="button" class="nxt prv" data-id="${esc(w.id)}" data-dir="-1" aria-label="Previous photo of ${esc(full(w))}" title="Previous photo">${PRV}</button><button type="button" class="nxt" data-id="${esc(w.id)}" data-dir="1" aria-label="Next photo of ${esc(full(w))}" title="Next photo">${NXT}</button>`:""}${nav&&imgs(w).length>1?`<div class="dots" role="group" aria-label="Photos of ${esc(full(w))}">${imgs(w).map((_,k)=>`<button type="button" class="dot${k===(cur[w.id]||0)?" on":""}" data-id="${esc(w.id)}" data-i="${k}" aria-label="Photo ${k+1} of ${imgs(w).length}"></button>`).join("")}</div>`:""}${w.status==="unavailable"?'<span class="badge">Not available</span>':""}</div>`;
+function renderGrid(){
+  const list=WATCHES.map((w,i)=>[w,i]).filter(([w])=>filter==="all"||w.status===filter);
+  $("#grid").innerHTML=list.length?list.map(([w,i])=>`<div class="card"><a class="card" href="#${esc(w.id)}" aria-label="${esc(full(w)+(w.status==="unavailable"?", not available":""))}">${tile(w,i)}</a><div class="info"><div class="nameblock"><div><div class="name">${esc(nm(w))}</div><div class="ref">${w.ref?esc(w.ref):"&nbsp;"}</div></div>${adIcon(w,1)}<a class="ytico" href="${esc(w.video)}" target="_blank" rel="noopener" aria-label="Watch the repair video of ${esc(full(w))} on YouTube" title="Watch the repair video"><svg viewBox="0 3.6 24 16.8" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></div></div></div>`).join(""):'<p class="empty">No watches here yet. Check back soon.</p>';
+}
+function resetPhotos(){
+  Object.keys(cur).forEach(k=>delete cur[k]);
+  document.querySelectorAll("#grid .tile").forEach(t=>{
+    const b=t.querySelector(".nxt"),img=t.querySelector("img");if(!b||!img)return;
+    const w=WATCHES.find(x=>x.id===b.dataset.id),L=w?imgs(w):[];
+    if(L.length&&img.getAttribute("src")!==L[0])img.src=L[0];
+    img.style.opacity=1;
+  });
+}
+function route(){
+  const id=location.hash.slice(1),i=WATCHES.findIndex(w=>w.id===id),w=WATCHES[i];
+  resetPhotos();
+  $("#list").hidden=!!w;$("#one").hidden=!w;
+  if(w){
+    $("#one").innerHTML=`<a class="back" href="#">‹ All watches</a><div class="detail"><div class="dleft">${tile(w,i,1)}<div class="dhead"><div class="titlerow"><div class="tname"><h2><i class="bm"></i>${esc(nm(w))}</h2>${w.ref?`<div class="ref ref-big">${esc(w.ref)}<i class="bm"></i></div>`:""}</div><div class="icons">${adIcon(w)}<a class="ytico" href="${esc(w.video)}" target="_blank" rel="noopener" aria-label="Watch the repair video of ${esc(full(w))} on YouTube" title="Watch the repair video"><svg viewBox="0 3.6 24 16.8" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></div></div></div></div>${info(w)}</div>`;
+    document.title=full(w)+" · RAULanimate";window.scrollTo(0,0);fitTitle();
+  }else document.title="RAULanimate";
+}
+function fitTitle(){
+  const row=document.querySelector("#one .titlerow");if(!row||$("#one").hidden)return;
+  const h2=row.querySelector("h2"),ref=row.querySelector(".ref-big"),ic=row.querySelector(".icons");if(!h2||!ic)return;
+  h2.style.fontSize=ref?ref.style.fontSize="":"";
+  const F0=parseFloat(getComputedStyle(h2).fontSize),R0=ref?parseFloat(getComputedStyle(ref).fontSize):0;
+  const cv=document.createElement("canvas").getContext("2d");
+  const cap=el=>{const c=getComputedStyle(el);cv.font=`${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;return cv.measureText("H").actualBoundingBoxAscent};
+  const base=el=>el.querySelector(".bm").getBoundingClientRect().bottom;
+  let s=1,H=0,top=0;
+  for(let k=0;k<30;k++){
+    h2.style.fontSize=F0*s+"px";if(ref)ref.style.fontSize=R0*s+"px";
+    const bl=base(h2);top=bl-cap(h2);
+    const bottom=ref?base(ref):bl;
+    H=Math.max(20,bottom-top);ic.style.setProperty("--h",H+"px");
+    const lh=parseFloat(getComputedStyle(h2).lineHeight)||F0*s*1.08;
+    if(h2.getBoundingClientRect().height<=lh*1.5)break;
+    s*=.96;
+  }
+  ic.style.marginTop=Math.max(0,top-row.getBoundingClientRect().top)+"px";
+}
+let io;
+function setupReveal(){
+  if(io)io.disconnect();
+  const cards=[...document.querySelectorAll("#grid>.card:not(.in)")];
+  if(!cards.length||$("#list").hidden)return;
+  const all=[...document.querySelectorAll("#grid>.card")],rows=new Map();
+  all.forEach(c=>{const t=c.offsetTop;(rows.get(t)||rows.set(t,[]).get(t)).push(c)});
+  const sorted=[...rows.keys()].sort((a,b)=>a-b);
+  if(!("IntersectionObserver" in window)){all.forEach(c=>c.classList.add("in"));return}
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+    const row=rows.get(+e.target.dataset.row);io.unobserve(e.target);
+    row.forEach((c,k)=>{c.style.transitionDelay=k*70+"ms";c.classList.add("in")})}),{rootMargin:"0px 0px -15% 0px"});
+  sorted.forEach((t,ri)=>{const row=rows.get(t);
+    if(ri===0)return row.forEach(c=>c.classList.add("in"));
+    if(row.every(c=>c.classList.contains("in")))return;
+    row[0].dataset.row=t;io.observe(row[0])});
+}
+let busy=false;
+/* on phones there is no hover: changing the photo also clears the white wash and the "Not available" pill */
+const revealTile=t=>{if(t&&matchMedia("(hover:none)").matches)t.classList.add("rev")};
+function show(w,n){
+  if(busy)return;
+  const L=imgs(w);if(L.length<2)return;
+  n=((n%L.length)+L.length)%L.length;if(n===(cur[w.id]||0))return;cur[w.id]=n;revealTile(document.querySelector("#one .tile"));
+  [(n+1)%L.length,(n-1+L.length)%L.length].forEach(k=>{new Image().src=L[k]});
+  document.querySelectorAll("#one .dot").forEach((d,k)=>{d.classList.toggle("on",k===n);if(k===n)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current")});
+  const img=document.querySelector("#one .tile img");if(!img)return;
+  img.style.opacity=0;const p=new Image();p.onload=p.onerror=()=>{img.src=L[n];img.style.opacity=1};p.src=L[n];
+}
+const step=(w,d)=>show(w,(cur[w.id]||0)+d);
+document.addEventListener("click",e=>{
+  const t=e.target.closest&&e.target.closest(".nxt,.dot");if(!t)return;
+  e.preventDefault();e.stopPropagation();
+  const w=WATCHES.find(x=>x.id===t.dataset.id);if(!w)return;
+  if(t.classList.contains("dot"))show(w,+t.dataset.i);else step(w,t.dataset.dir==="-1"?-1:1);
+},true);
+document.addEventListener("keydown",e=>{
+  if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+  if(e.target.closest&&e.target.closest("input,textarea,select"))return;
+  const w=WATCHES.find(x=>x.id===location.hash.slice(1));if(!w||$("#one").hidden)return;
+  step(w,e.key==="ArrowRight"?1:-1);
+});
+/* iPhone-gallery style swipe: the photo follows the finger, the neighbour slides in, release flicks or snaps back */
+let sw=null,lastDrag=0;
+const peekImg=src=>{const i=new Image();i.src=src;i.alt="";i.draggable=false;i.className="peek";return i};
+document.addEventListener("pointerdown",e=>{
+  sw=null;if(busy)return;
+  const t=e.target.closest&&e.target.closest("#one .tile");
+  if(!t||e.target.closest(".nxt,.dots")||(e.pointerType==="mouse"&&e.button!==0))return;
+  const w=WATCHES.find(x=>x.id===location.hash.slice(1)),img=t.querySelector("img:not(.peek)");
+  if(!w||!img||imgs(w).length<2)return;
+  sw={t,w,img,L:imgs(w),i:cur[w.id]||0,x:e.clientX,y:e.clientY,t0:e.timeStamp,id:e.pointerId,drag:false,dx:0,W:t.clientWidth};
+});
+function swMove(s,d){
+  s.img.style.transform=`translate3d(${d}px,0,0)`;
+  if(s.pl)s.pl.style.transform=`translate3d(${d-s.W}px,0,0)`;
+  if(s.pr)s.pr.style.transform=`translate3d(${d+s.W}px,0,0)`;
+}
+document.addEventListener("pointermove",e=>{
+  const s=sw;if(!s||e.pointerId!==s.id)return;
+  const dx=e.clientX-s.x,dy=e.clientY-s.y;
+  if(!s.drag){
+    if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
+    if(Math.abs(dx)<Math.abs(dy)){sw=null;return}
+    s.drag=true;revealTile(s.t);s.img.style.transition="none";
+    if(s.i>0){s.pl=peekImg(s.L[s.i-1]);s.t.appendChild(s.pl)}
+    if(s.i<s.L.length-1){s.pr=peekImg(s.L[s.i+1]);s.t.appendChild(s.pr)}
+    try{s.t.setPointerCapture(e.pointerId)}catch(_){}
+  }
+  let d=dx;
+  if((d>0&&!s.pl)||(d<0&&!s.pr))d*=.35;
+  s.dx=d;swMove(s,d);
+});
+function swEnd(s,ts){
+  lastDrag=performance.now();
+  const d=s.dx,v=ts?d/Math.max(1,ts-s.t0):0;
+  let dir=0;
+  if(d<0&&s.pr&&(-d>s.W*.25||v<-.4))dir=1;
+  else if(d>0&&s.pl&&(d>s.W*.25||v>.4))dir=-1;
+  busy=true;
+  const ease="transform .34s cubic-bezier(.22,.9,.3,1)";
+  [s.img,s.pl,s.pr].forEach(x=>{if(x)x.style.transition=ease});
+  swMove(s,dir===1?-s.W:dir===-1?s.W:0);
+  const clean=()=>{
+    [s.pl,s.pr].forEach(x=>{if(x)x.remove()});
+    s.img.style.transition="none";s.img.style.transform="";void s.img.offsetWidth;s.img.style.transition="";
+    s.img.style.opacity=1;busy=false;
+  };
+  setTimeout(()=>{
+    if(!dir)return clean();
+    const n=s.i+dir;cur[s.w.id]=n;
+    document.querySelectorAll("#one .dot").forEach((x,k)=>{x.classList.toggle("on",k===n);if(k===n)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current")});
+    s.img.src=s.L[n];
+    (s.img.decode?s.img.decode():Promise.resolve()).catch(()=>{}).then(()=>requestAnimationFrame(clean));
+  },350);
+}
+document.addEventListener("click",e=>{
+  if(!matchMedia("(hover:none)").matches)return;
+  const t=e.target.closest&&e.target.closest("#one .tile.unavail");
+  if(!t||e.target.closest(".nxt,.dots")||performance.now()-lastDrag<500)return;
+  t.classList.toggle("rev");
+});
+document.addEventListener("pointerup",e=>{const s=sw;if(!s||e.pointerId!==s.id)return;sw=null;if(s.drag)swEnd(s,e.timeStamp)});
+document.addEventListener("pointercancel",e=>{const s=sw;if(!s||e.pointerId!==s.id)return;sw=null;if(s.drag){s.dx=0;swEnd(s,0)}});
+let rt;addEventListener("resize",()=>{fitTitle();clearTimeout(rt);rt=setTimeout(setupReveal,200)});
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderGrid();setupReveal()});
+addEventListener("hashchange",()=>{route();setupReveal()});const start=()=>{renderGrid();route();setupReveal()};
+fetch("watches.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{WATCHES=prepare(d);start()}).catch(()=>{$("#grid").innerHTML='<p class="empty">The watches could not be loaded. Open the site through its web address (not by double-clicking the file) and check that watches.json is next to index.html.</p>'});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitTitle()});addEventListener("load",()=>{fitTitle()});
+/* live watch: . at 12, R at 1 through E at 11, and three hands; the second hand jumps once per second */
+(function(){
+ const W=document.getElementById("watch"),chars=".RAULANIMATE";
+ let s="";
+ for(let k=0;k<12;k++){
+  const rad=(k*30-90)*Math.PI/180,x=(Math.cos(rad)*89).toFixed(2),y=(Math.sin(rad)*89).toFixed(2);
+  s+=`<text x="${x}" y="${y}" fill="#0a0a0a" font-size="9" font-weight="700" text-anchor="middle" dominant-baseline="central">${chars[k]}</text>`;
+ }
+ W.innerHTML=s+'<g stroke="#0a0a0a" stroke-linecap="round"><line id="wh" y2="-48" stroke-width="6"/><line id="wm" y2="-72" stroke-width="3.5"/><line id="ws" y1="14" y2="-80" stroke-width="1.2"/></g><circle r="3.5" fill="#0a0a0a"/>';
+ const rot=(id,a)=>document.getElementById(id).setAttribute("transform","rotate("+a+")");
+ const tick=()=>{const n=new Date(),S=n.getSeconds(),M=n.getMinutes()+S/60,H=n.getHours()%12+M/60;rot("wh",H*30);rot("wm",M*6);rot("ws",S*6)};
+ tick();setInterval(tick,1000);
+ /* "animated." letter by letter in three stop-motion steps; the end state is forced to 100% */
+ const st=document.getElementById("stop"),L=[...st.children],F=[0,.33,.67];
+ const fin=()=>{L.forEach(e=>e.style.opacity=1);st.classList.add("done")};
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)fin();
+ else{const t0=performance.now();(function f(){const t=performance.now()-t0;let all=true;
+  const set=(e,d,u)=>{const x=(t-d)/u;if(x>=1)e.style.opacity=1;else{all=false;e.style.opacity=x<0?0:F[Math.floor(x*3)]}};
+  L.forEach((e,i)=>set(e,500+i*170,360));
+  all?fin():requestAnimationFrame(f)})()}
+ addEventListener("pageshow",()=>{if(performance.now()>6000)fin()});
+})();
+</script>
+</body>
+</html>

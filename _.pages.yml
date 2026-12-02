@@ -1,0 +1,71 @@
+# Pages CMS configuration: this creates the admin forms for watches.json
+media:
+  input: photos
+  output: /photos
+
+content:
+  - name: watches
+    label: Watches
+    type: file
+    path: watches.json
+    list: true
+    fields:
+      - name: brand
+        label: Brand
+        type: string
+        required: true
+      - name: model
+        label: Model (optional)
+        type: string
+      - name: ref
+        label: Reference number
+        type: string
+      - name: status
+        label: Status
+        type: select
+        required: true
+        default: available
+        description: "Choose 'Not available' once sold. The ad tag disappears automatically."
+        options:
+          values:
+            - { value: available, label: Available }
+            - { value: unavailable, label: Not available (sold) }
+      - name: ad
+        label: Sales ad link (Chrono24, Vinted, eBay...)
+        type: string
+        description: Only shown while the watch is Available. Leave empty for no ad tag.
+      - name: video
+        label: YouTube repair video link
+        type: string
+      - name: img
+        label: Photos (first one is the main photo)
+        type: image
+        list: true
+      - name: about
+        label: About the watch
+        type: text
+        description: Leave a blank line between paragraphs.
+      - name: specs
+        label: Specs
+        type: object
+        list: true
+        description: Each section is a title with rows (Label / Value) OR a plain list of lines.
+        fields:
+          - name: title
+            label: Section title (e.g. Movement, Case, Bracelet)
+            type: string
+          - name: rows
+            label: Rows
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: value, label: Value, type: string }
+          - name: lines
+            label: Or plain lines (e.g. Complications)
+            type: string
+            list: true
+      - name: id
+        label: Page id (leave empty for new watches)
+        type: string
+        description: Part of the page address. Created automatically; don't change it on existing watches.
