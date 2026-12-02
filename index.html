@@ -205,7 +205,7 @@ function prepare(list){
     while(seen.has(id))id+="-"+(n+1);seen.add(id);w.id=id;
     w.status=w.status==="available"?"available":"unavailable";
     w.ad=w.status==="available"?(w.ad||""):"";   /* sold = no ad tag, automatically */
-    const im=(Array.isArray(w.img)?w.img:[w.img]).filter(Boolean);
+    const im=(Array.isArray(w.img)?w.img:[w.img]).filter(Boolean).map(u=>String(u).replace(/^(\.?\/)+/,""));   /* "/photos/x.jpg" -> "photos/x.jpg" so it also works in a sub-folder site */
     w.img=im.length>1?im:(im[0]||"");
     if(Array.isArray(w.specs)){
       const s={};
